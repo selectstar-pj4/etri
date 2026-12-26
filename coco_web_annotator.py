@@ -4275,8 +4275,8 @@ def main():
                         help='Path to COCO annotations JSON file')
     parser.add_argument('--output_json', required=True,
                         help='Path to output JSON file for annotations')
-    parser.add_argument('--host', default='0.0.0.0', 
-                        help='Host to run server on')
+    parser.add_argument('--host', default='127.0.0.1', 
+                        help='Host to run server on (use 0.0.0.0 to open to the network)')
     parser.add_argument('--port', default=5000, type=int, 
                         help='Port to run server on')
     parser.add_argument('--categories_json', default=None,
@@ -4342,7 +4342,7 @@ def main():
     else:
         print(f"[WARN] Google Sheets 연동: 사용 불가")
     
-    app.run(host=args.host, port=args.port, debug=True, threaded=True, use_reloader=False)
+    app.run(host=args.host, port=args.port, debug=os.environ.get('FLASK_DEBUG') == '1', threaded=True, use_reloader=False)
 
 
 if __name__ == "__main__":
